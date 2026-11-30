@@ -9,13 +9,15 @@ FAILED=0
 fail() { echo "::error::$*"; FAILED=1; }
 status() { curl -s -o /dev/null -w '%{http_code}' "$BASE$1"; }
 
-# the entry script's hashed name is unique to this build; the platform may serve the old one for a moment
+# the entry script's hashed name is unique to this build; the platform may serve the old one for a moment.
+# Each response is read whole before grep sees it: under pipefail, a grep -q that stops reading fails the curl
+serves_build() { local page; page=$(curl -fsS "$BASE/") && grep -qF "$ENTRY" <<<"$page"; }
 ENTRY=$(grep -oE '/assets/[^"]+\.js' "$DIST/index.html" | head -1)
 for _ in $(seq 1 12); do
-  curl -fsS "$BASE/" | grep -qF "$ENTRY" && break
+  serves_build && break
   sleep 10
 done
-curl -fsS "$BASE/" | grep -qF "$ENTRY" || fail "$BASE/ doesn't serve this build ($ENTRY)"
+serves_build || fail "$BASE/ doesn't serve this build ($ENTRY)"
 
 for path in / /privacy.html /assistant-write-up.html /Jack-Treadwell-Resume.pdf /og-image.jpg /favicon.svg "$ENTRY"; do
   [ "$(status "$path")" = 200 ] || fail "$path returned $(status "$path"), not 200"
@@ -24,7 +26,8 @@ done
 # no client-side router: a missing page is a 404, not the home page
 [ "$(status /no-such-page)" = 404 ] || fail "/no-such-page returned $(status /no-such-page), not 404"
 
-curl -sI "$BASE/" | grep -qi '^x-content-type-options: nosniff' || fail "/ has no X-Content-Type-Options header"
+headers=$(curl -sI "$BASE/")
+grep -qi '^x-content-type-options: nosniff' <<<"$headers" || fail "/ has no X-Content-Type-Options header"
 
 for project in FantasyFootballWebsite dailyDriver; do
   home="https://flambeaurivertours.github.io/$project/"

@@ -216,8 +216,12 @@ export class FullPageData {
             subtitle: "Aug – Oct 2026 · .NET 10, React, Azure",
             body: "A live leaderboard and analytics site for my fantasy football league. It pairs a React frontend with a .NET 10 backend on Azure Functions and Static Web Apps, uses Blob and SQL storage, and deploys through GitHub Actions. It keeps scores current while running for about $0.25 a month. The write-up covers the architecture, the constraints I designed around, and the problems I solved along the way.",
             style: BodyBlockStyle.imageBlock,
-            imagePath: fantasyFootballImgUrl,
-            imageAlt: "The fantasy football leaderboard, showing the standings and consistency panels",
+            image: {
+                src: fantasyFootballImgUrl,
+                width: 2560,
+                height: 1640,
+                alt: "The fantasy football leaderboard, showing the standings and consistency panels",
+            },
             links: [
                 { label: "Live site", href: "https://ff.jacktreadwell.com" },
                 { label: "Write-up", href: "https://jacktreadwell.com/FantasyFootballWebsite/" },
@@ -296,43 +300,43 @@ export class FullPageData {
             title: "Germany",
             body: "One of my goals for 2026 is to visit all 16 (or 17, depending on who you ask) German states. So far I'm at 15, with only Saxony left.",
             style: BodyBlockStyle.imageBlock,
-            imagePath: germanyImgUrl
+            image: { src: germanyImgUrl, width: 4032, height: 3024 },
         });
         sectionData.bodyTextSections.push({
             title: "Crete",
             body: "I visited Crete in the summer of 2024 with my partner. We spent three days in Chania and enjoyed the beautiful beaches, the delicious food, and the many historical sites. We especially enjoyed our evening at a winery in the hills outside Chania, where we learned about the native Cretan grape varietals.",
             style: BodyBlockStyle.imageBlock,
-            imagePath: creteImgUrl
+            image: { src: creteImgUrl, width: 3024, height: 3024 },
         });
         sectionData.bodyTextSections.push({
             title: "Japan",
             body: "I visited Japan in 2023 with my partner, and we had an amazing time. We spent time in Tokyo, Kyoto, Osaka, and Hiroshima, with day trips to Hakone, Nara, and Miyajima. We loved the food (especially the noodles) and the many museums we visited, and we enjoyed a baseball game in Tokyo so much that we went to another game in Hiroshima!",
             style: BodyBlockStyle.imageBlock,
-            imagePath: japanImgUrl
+            image: { src: japanImgUrl, width: 3024, height: 3024 },
         });
         sectionData.bodyTextSections.push({
             title: "South Korea",
             body: "I visited South Korea in 2023 with my partner as part of the same trip on which we visited Japan. We visited Seoul, Busan, and Jeju, and enjoyed many great hikes, visits to museums and art galleries, and tours of historical sites. We loved the food in South Korea, especially the street food, banchan, and Korean BBQ.",
             style: BodyBlockStyle.imageBlock,
-            imagePath: koreaImgUrl
+            image: { src: koreaImgUrl, width: 2504, height: 2504 },
         });
         sectionData.bodyTextSections.push({
             title: "New Zealand & Australia",
             body: "We visited New Zealand and Australia in late 2022/early 2023. We especially enjoyed hiking Mt. Doom and touring Hobbiton in New Zealand, along with many delicious dinners of seafood and local wine. In Australia, we enjoyed Christmas lunch on the beach, New Year's fireworks at Sydney Harbour, and many holiday celebrations with my partner's family.",
             style: BodyBlockStyle.imageBlock,
-            imagePath: australiaImgUrl
+            image: { src: australiaImgUrl, width: 1080, height: 1080 },
         });
         sectionData.bodyTextSections.push({
             title: "Banff & Yoho National Parks",
             body: "We traveled to Banff and Yoho National Parks in Canada with my partner's uncle in the summer of 2022. We spent our days on breathtaking hikes and fly fishing in glacial streams, and we had an amazing time. We enjoyed evenings camping out and saw lots of interesting wildlife, including a moose calf.",
             style: BodyBlockStyle.imageBlock,
-            imagePath: banffImgUrl
+            image: { src: banffImgUrl, width: 3024, height: 3024 },
         });
         sectionData.bodyTextSections.push({
             title: "Peru",
             body: "We traveled to Peru in the summer of 2019 with a group of family and friends. We spent a few days south of Lima, riding dune buggies through the desert and taking a boat ride to a seabird reserve, then flew up to Cusco for a hike up to Machu Picchu. We were especially lucky to be in the country when Peru won its semifinal in that year's Copa América, and got to join the celebrations with locals in Aguas Calientes.",
             style: BodyBlockStyle.imageBlock,
-            imagePath: peruImgUrl
+            image: { src: peruImgUrl, width: 3024, height: 3024 },
         });
         return sectionData;
     }
