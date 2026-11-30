@@ -17,9 +17,15 @@ export interface IBodyTextSection{
     subtitle?: string; //secondary line under the title, e.g. company, location, and dates
     body: string | JSX.Element;
     style: BodyBlockStyle;
-    imagePath?: string;
-    imageAlt?: string;
+    image?: IImage;
     links?: ILink[];
+}
+
+export interface IImage{
+    src: string;
+    width: number; //the file's pixel size, so the page reserves the photo's space before it loads
+    height: number;
+    alt?: string; //defaults to the entry's title
 }
 
 export interface ILink{

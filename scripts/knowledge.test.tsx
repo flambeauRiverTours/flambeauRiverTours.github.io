@@ -61,7 +61,7 @@ describe("buildKnowledge", () => {
                     style: BodyBlockStyle.contentBlock,
                     links: [{ label: "Code", href: "https://example.com/code" }],
                 },
-                { title: "Hobby", body: "Not linkable.", style: BodyBlockStyle.imageBlock, imagePath: "x.jpg" },
+                { title: "Hobby", body: "Not linkable.", style: BodyBlockStyle.imageBlock, image: { src: "x.jpg", width: 4, height: 3 } },
             ],
         },
         {
@@ -70,7 +70,7 @@ describe("buildKnowledge", () => {
             group: SectionGroup.personal,
             bodyTextSections: [
                 { title: "Travel", body: "I've visited 15 countries.", style: BodyBlockStyle.titleBlock },
-                { title: "Japan", body: "We loved the noodles.", style: BodyBlockStyle.imageBlock, imagePath: "japan.jpg" },
+                { title: "Japan", body: "We loved the noodles.", style: BodyBlockStyle.imageBlock, image: { src: "japan.jpg", width: 4, height: 3 } },
             ],
         },
     ];

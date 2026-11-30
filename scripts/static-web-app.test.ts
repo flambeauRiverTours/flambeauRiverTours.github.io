@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import config from "../public/staticwebapp.config.json";
 import deployWorkflow from "../.github/workflows/deploy.yml?raw";
+import siteSmoke from "./site-smoke.sh?raw";
 
 type Route = { route: string; redirect?: string; statusCode?: number; headers?: Record<string, string> };
 const routes: Route[] = config.routes;
@@ -64,6 +65,13 @@ describe("deploy.yml's Static Web App job", () => {
     //the apex is the default domain, so the app's own hostname only redirects to it
     it("smoke-tests the live site at the apex", () => {
         expect(swaJob).toMatch(/scripts\/site-smoke\.sh https:\/\/jacktreadwell\.com$/m);
+    });
+});
+
+//grep -q exits at its first match; under pipefail the curl it cut off fails the check, as on 2026-11-30
+describe("site-smoke.sh", () => {
+    it("never pipes curl into an early-exiting grep", () => {
+        expect(siteSmoke).not.toMatch(/curl[^\n]*\|\s*grep -q/);
     });
 });
 

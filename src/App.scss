@@ -184,13 +184,13 @@ $header-bar-height: 4rem;
   }
 }
 
-// Show the whole photo at its own aspect ratio, never cropped; the height cap keeps square photos from filling the screen
+// Show the whole photo at its own aspect ratio, never cropped. The width is known before the photo loads, so the page
+// doesn't shift: as wide as a 28rem-tall copy, or the column if that's narrower. The height follows from the
+// width and height attributes
 .entryImage{
   display: block;
-  width: auto;
+  width: min(100%, calc(28rem * var(--entry-image-ratio)));
   height: auto;
-  max-width: 100%;
-  max-height: 28rem;
   margin: 0.5rem 0 1rem;
   border: 1px solid var(--bs-border-color);
 }
