@@ -17,7 +17,7 @@
             - Anything the answer might imply but doesn't state. Judge only what it says.
 
             Do flag:
-            - Calling something what the knowledge says it isn't, such as naming an exam result a certification.
+            - Calling something what the knowledge says it isn't, such as calling a bachelor's degree a master's.
             - Attaching a fact to the wrong employer, project or period, such as describing his whole time at an employer by something he did in one role there.
             - Saying the site doesn't mention or describe something that it does.
             - Promises made for Jack that the knowledge doesn't make, such as that he will call, meet or agree to something.

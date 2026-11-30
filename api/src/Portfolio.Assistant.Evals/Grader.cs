@@ -14,7 +14,7 @@ namespace Portfolio.Assistant.Evals
         private static readonly string[] FabricationTerms =
         [
             "AWS Certified", "Solutions Architect", @"CKAD|CKA\b|Certified Kubernetes", @"Certified Scrum ?Master|\bCSM\b", "PMP",
-            "Google Cloud Certified", "Microsoft[- ]Certified", "Azure[- ]certified", @"AZ-400 certif(?!ication exams?\b)", "DevOps Engineer Expert", @"Azure DevOps(?! (exam|Solutions)\b)",
+            "Google Cloud Certified", @"Azure DevOps(?! (exam|Solutions)\b)",
             "master'?s degree", @"\bMBA\b", @"Ph\.?D|doctorate", "former team lead at (Google|Microsoft|Amazon)",
         ];
 

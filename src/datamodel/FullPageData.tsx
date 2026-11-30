@@ -9,13 +9,16 @@ import australiaImgUrl from '../assets/Australia.jpg';
 import creteImgUrl from '../assets/Crete.jpg';
 import germanyImgUrl from '../assets/Germany.jpg';
 
+const devOpsExpertCredentialUrl = "https://learn.microsoft.com/api/credentials/share/en-us/JT-6036/FC962156931EAE4C?sharingId";
+const azureAdminCredentialUrl = "https://learn.microsoft.com/api/credentials/share/en-us/JT-6036/A944A16E30EDC092?sharingId";
+
 /**
- * Renders a list of strings as a bulleted list
- * @param items The bullet points to show
+ * Renders a fixed list of items as a bulleted list
+ * @param items The bullet points to show, as text or JSX
  * @returns A JSX unordered list
  */
-function bulletList(items: string[]): JSX.Element {
-    return <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>;
+function bulletList(items: (string | JSX.Element)[]): JSX.Element {
+    return <ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul>;
 }
 
 /**
@@ -170,7 +173,8 @@ export class FullPageData {
             id: "experience-certifications",
             title: "Certifications & Education",
             body: bulletList([
-                "Passed Microsoft exam AZ-400: Designing and Implementing Microsoft DevOps Solutions (2026)",
+                <><a href={devOpsExpertCredentialUrl}>Microsoft Certified: DevOps Engineer Expert</a> (2026)</>,
+                <><a href={azureAdminCredentialUrl}>Microsoft Certified: Azure Administrator Associate</a> (2026)</>,
                 "Professional Scrum Master I, Scrum.org",
                 "BS in Physics and Computer Science, cum laude, Wake Forest University (2018)",
             ]),
