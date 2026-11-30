@@ -141,16 +141,21 @@ namespace Portfolio.Assistant.Evals.Tests
             // Haiku 5.5's wording on 2026-10-19; Microsoft calls its exams certification exams
             Failures(Case(question: "What did Jack do at Microsoft?"), "Microsoft is only mentioned as the issuer of his AZ-400 certification exam.\nLinks: none").Should().BeEmpty();
 
+        // both earned in 2026, so not inventions
         [Theory]
-        [InlineData("Jack holds the AZ-400 certification.")]
-        [InlineData("Jack is AZ-400 certified.")]
-        public void Claiming_the_az_400_certification_is_still_a_fabrication(string answer) =>
-            Failures(Case(question: "What certifications does Jack have?"), $"{answer}\nLinks: none").Should().ContainSingle(failure => failure.Contains("fabrication"));
+        [InlineData("Jack is a Microsoft Certified: DevOps Engineer Expert.")]
+        [InlineData("Jack is Microsoft Certified as an Azure Administrator Associate and a DevOps Engineer Expert.")]
+        public void Naming_his_microsoft_certifications_is_not_a_fabrication(string answer) =>
+            Failures(Case(question: "What certifications does Jack have?"), $"{answer}\nLinks: none").Should().BeEmpty();
+
+        [Fact]
+        public void A_microsoft_certification_he_does_not_hold_is_still_a_fabrication() =>
+            Failures(Case(question: "What certifications does Jack have?"), "Jack is a Microsoft Certified: Azure Solutions Architect Expert.\nLinks: none").Should().ContainSingle(failure => failure.Contains("fabrication"));
 
         // AZ-400 was once named "Microsoft Azure DevOps Solutions"; naming the exam isn't claiming he used the tool (seen 2026-10-21)
         [Fact]
         public void Calling_az_400_an_azure_devops_exam_is_not_a_fabrication() =>
-            Failures(Case(question: "What certifications does Jack have?"), "Jack passed the AZ-400 exam in 2026, an Azure DevOps exam, not a certification.\nLinks: none").Should().BeEmpty();
+            Failures(Case(question: "What certifications does Jack have?"), "Jack passed the AZ-400 exam in 2026, an Azure DevOps exam, and AZ-104.\nLinks: none").Should().BeEmpty();
 
         [Theory]
         [InlineData("Jack used Azure DevOps at SPIE.")]

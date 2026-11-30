@@ -46,7 +46,8 @@ CI/CD & DevOps: GitLab CI/CD, GitHub Actions, Git, SonarQube, OSV-Scanner, SBOM 
 Cloud: Azure (Functions, Static Web Apps, SQL, Blob Storage), Bicep
 
 ## [experience-certifications] Certifications & Education
-- Passed Microsoft exam AZ-400: Designing and Implementing Microsoft DevOps Solutions (2026)
+- Microsoft Certified: DevOps Engineer Expert (2026)
+- Microsoft Certified: Azure Administrator Associate (2026)
 - Professional Scrum Master I, Scrum.org
 - BS in Physics and Computer Science, cum laude, Wake Forest University (2018)
 

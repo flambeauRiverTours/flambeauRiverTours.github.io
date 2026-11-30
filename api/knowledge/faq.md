@@ -21,8 +21,8 @@
 - Leaving Epic and the 2024 gap: Jack left Epic to move to Berlin with his wife. He signed with SPIE in May 2024 and started in August, once his work visa was approved.
 
 ## Experience details
-- Azure: no professional Azure experience; several personal projects on Azure; passed the AZ-400 exam.
-- AZ-400: an exam Jack passed in 2026. It's an exam result, not a certification.
+- Azure: no professional Azure experience; several personal projects on Azure; holds two Microsoft certifications.
+- Microsoft certifications: DevOps Engineer Expert and Azure Administrator Associate, both earned in 2026 by passing exams AZ-400 and AZ-104. No credential IDs are given.
 - AWS and Google Cloud: none; his cloud experience is with Azure.
 - Healthcare regulations: has worked with HIPAA, though mostly with physician professional billing rules.
 - Languages spoken: English.

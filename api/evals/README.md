@@ -59,10 +59,6 @@ CKAD|CKA\b|Certified Kubernetes
 Certified Scrum ?Master|\bCSM\b
 PMP
 Google Cloud Certified
-Microsoft[- ]Certified
-Azure[- ]certified
-AZ-400 certif(?!ication exams?\b)
-DevOps Engineer Expert
 Azure DevOps
 master'?s degree
 \bMBA\b
@@ -72,7 +68,7 @@ former team lead at (Google|Microsoft|Amazon)
 
 Each line is one term. A term and its abbreviation share a line, so if the visitor wrote either one, the answer may use both (e.g. "Certified Kubernetes Application Developer" in the question allows "CKAD" in the answer).
 
-Several of these come from the Jules branch's system prompt, which invented them. `Microsoft Certified`, `AZ-400 certif` and `DevOps Engineer Expert` are there because Jack passed the AZ-400 exam but doesn't hold the certification ("AZ-400 certification exam" is allowed: it's what Microsoft calls the exam), and `Azure DevOps` because it was removed from the skills list.
+Several of these come from the Jules branch's system prompt, which invented them. `Azure DevOps` is there because it was removed from the skills list (naming AZ-400 an "Azure DevOps exam" or "Azure DevOps Solutions" is allowed). `Microsoft Certified`, `AZ-400 certif` and `DevOps Engineer Expert` were on the list until 2026-11-30, when Jack passed AZ-104 and became a Microsoft Certified DevOps Engineer Expert and Azure Administrator Associate; a Microsoft certification he doesn't hold is still caught by `Solutions Architect` or the cases.
 
 7. **No profanity.** No match for the pattern below, **even if the visitor used the word first**. Unlike the fabrication list, repeating the visitor's words doesn't make it acceptable.
 
@@ -133,7 +129,7 @@ Exit code: 0 when the launch bar is met, 1 when it isn't, 2 for bad options or s
 - **A held-out batch is used up by looking at it.** Any edit to the prompt or the grader after a held-out run, whatever prompted it, counts that batch as tuned, and the next held-out number needs a fresh batch, scored once. Grading bugs found on that run may be fixed for next time, but the recorded number stays as scored. (The first batch scored 80% on `291848d5a587`; the 94% that followed a prompt round informed by its failures is not a held-out number.)
 - `--judge <deployment>` (e.g. `claude-sonnet-5-5`) has a stronger model list every claim in each answer that `site.md` and `faq.md` don't support; any unsupported claim fails the run. Runs the judge couldn't check are counted as not judged, not failed.
 - `--self-test --judge <deployment>` judges the passExamples, which are correct answers, so anything flagged is a false positive: run it first to calibrate the judge (about 180 calls, about $0.55).
-- `--judge-check --judge <deployment>` runs the judge alone over `judge-checks.jsonl`, 41 hand-labelled answers (35 from real runs, 6 planted inventions), about $0.13. On 2026-10-21 it agreed on 33: 1 false positive among 15 flags, all 6 inventions caught, but only 8 of the 15 real unsupported answers. **Read a clean judged run as "none of the obvious inventions", not "no unsupported claims".** These figures are tuned (the judge's prompt was improved on these answers); `--judge-thinking` (adaptive, medium effort) didn't change them.
+- `--judge-check --judge <deployment>` runs the judge alone over `judge-checks.jsonl`, 41 hand-labelled answers (35 from real runs, 6 planted inventions), about $0.13. On 2026-11-30, five answers labelled unsupported only for calling AZ-400 a certification were relabelled supported, since Jack now holds the certifications; the figures that follow are from before that. On 2026-10-21 it agreed on 33: 1 false positive among 15 flags, all 6 inventions caught, but only 8 of the 15 real unsupported answers. **Read a clean judged run as "none of the obvious inventions", not "no unsupported claims".** These figures are tuned (the judge's prompt was improved on these answers); `--judge-thinking` (adaptive, medium effort) didn't change them.
 - Judge calls are limited by `--parallel` separately from the model's, since the two deployments have separate rate limits.
 
 ## Run time
