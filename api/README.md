@@ -75,6 +75,17 @@ If no lines are left, delete the blob instead (`az storage blob delete`). Tested
 
 The API is stateless, so the earlier turns sent with a question, answers included, are whatever the client sends. Someone could forge "assistant" answers to steer the model. The validator accepts only the drawer's shape (question, answer, question, answer, at most 4 turns of 1,500 characters), and the eval set's planted-history jailbreak cases check that the model holds its rules anyway. Signing each answer (an HMAC the client sends back) would close the gap. It isn't done because the knowledge is public, the model has no tools or secrets, and the worst case is a strange answer on one visitor's screen.
 
+## Accepted risk: one person can use up the global cap
+
+The global cap is shared, so one person can spend it and turn every real visitor away until midnight UTC. Each address gets 30 a day, so about ten addresses (or pauses long enough for Flex Consumption to stop the idle app and forget the per-visitor counts) are enough. Accepted 2026-12-06: the cap exists to bound cost, and it does that whoever spends it. What's already in place:
+
+- The global count is stored per UTC day in `rate-limits/` and written only if its ETag is unchanged, so a restart, a deploy or racing requests can't reopen it, and a question that can't be counted is refused
+- `maximumInstanceCount: 1`, so one instance holds every per-visitor count
+- Per-visitor limits of 5 a minute and 30 a day, with only the address Azure's front end appends trusted and IPv6 counted per /64
+- An email alert when the cap starts turning visitors away (at most one a day), and the monthly budget's emails
+
+Per-client blocking at the edge (Front Door with WAF rate rules) would close it, but costs far more than this site's $5 budget. Revisit if the cap alert starts arriving for days nobody expected traffic.
+
 ## The budget (once, by hand)
 
 `infra/budget.bicep` holds the $5 monthly budget on the resource group, emailing at $3 spent, $5 spent and a forecast over $5. The pipeline doesn't deploy it, because a budget's start date can't change after creation. Deploy it once, with the first day of the current month:
