@@ -77,12 +77,20 @@ The API is stateless, so the earlier turns sent with a question, answers include
 
 ## Accepted risk: one person can use up the global cap
 
-The global cap is shared, so one person can spend it and turn every real visitor away until midnight UTC. Each address gets 30 a day, so about ten addresses (or pauses long enough for Flex Consumption to stop the idle app and forget the per-visitor counts) are enough. Accepted 2026-12-06: the cap exists to bound cost, and it does that whoever spends it. What's already in place:
-
-- The global count is stored per UTC day in `rate-limits/` and written only if its ETag is unchanged, so a restart, a deploy or racing requests can't reopen it, and a question that can't be counted is refused
-- `maximumInstanceCount: 1`, so one instance holds every per-visitor count
-- Per-visitor limits of 5 a minute and 30 a day, with only the address Azure's front end appends trusted and IPv6 counted per /64
-- An email alert when the cap starts turning visitors away (at most one a day), and the monthly budget's emails
+- The global cap is shared, so one person can spend it and turn visitors away until midnight UTC
+  - how: about ten IPv4 addresses or IPv6 /64s at 30 a day each, or pauses long enough for Flex Consumption to stop the idle app and forget the per-visitor counts
+  - why accepted: the cap bounds cost, and it does that whoever spends it
+- The global count is stored per UTC day in `rate-limits/`, written only if its ETag is unchanged
+  - why: a restart, a deploy or racing requests can't reopen it
+  - A question that can't be counted is refused (fail closed)
+- `maximumInstanceCount: 1`
+  - why: one instance holds every per-visitor count
+- Per-visitor limits are 5 a minute and 30 a day
+  - Only the last `X-Forwarded-For` address (the one Azure's front end appends) is trusted
+  - IPv6 is counted per /64
+- An email alert when the cap starts turning visitors away, muted for PT24H
+  - why: at most one email a day
+- The monthly budget's emails
 
 Per-client blocking at the edge (Front Door with WAF rate rules) would close it, but costs far more than this site's $5 budget. Revisit if the cap alert starts arriving for days nobody expected traffic.
 
@@ -110,7 +118,7 @@ In Git Bash, prefix `az` commands that take a `/subscriptions/…` ID with `MSYS
 
 At 06:00 UTC (`DailySummaryFunction`) the app emails you the numbers from the day before: questions, outcomes, tokens and an estimated cost, latency, the request IDs worth a look and the prompt versions. It holds **no question or answer text**, so the privacy page stays true: visitors' words stay in the 90-day log, and the email says how to open that day's file. A test fails if any of their text could reach it. Nobody asked anything: no email. Each sent day leaves a marker in `rate-limits/daily-summary/`, so a retry or a catch-up run after a restart never sends twice.
 
-It goes through Azure Communication Services Email (`acs-jtassistant`, about $0.01 a month) from its Azure-managed `DoNotReply@…azurecomm.net` address, to `ALERT_EMAIL`. Keys are off on the service; the app signs in with its identity through a custom role that can send and nothing more. Mark the first one "not spam" if Gmail files it there.
+It goes through Azure Communication Services Email (`acs-jtassistant`, about $0.01 a month) from its Azure-managed `DoNotReply@…azurecomm.net` address, to `ALERT_EMAIL`. Keys are off on the service; the app signs in with its identity through a custom role that can send and update that one resource's settings, not its keys. Mark the first one "not spam" if Gmail files it there.
 
 Locally, with no `Email__…` settings, the summary is written to the console instead of sent. To try it, start Azurite and `func start`, put a log file for yesterday (UTC) in Azurite's `assistant-logs` container (`yyyy/MM/dd.jsonl`; today's questions only show up tomorrow), then run it from the host's admin endpoint. A second run logs "already sent":
 
